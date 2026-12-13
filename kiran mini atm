@@ -1,0 +1,65 @@
+class Atm:
+  def __init__(self):
+    # every constructor has 2 underscores
+    self.pin=""
+    self.balance=10000
+
+  def menu(self):
+    user_input=input("""
+    1.Press 1 to create PIN.
+    2.press 2 to change the PIN.
+    3.press 3 to check BALANCE.
+    4.press 4 to withdraw MONEY.
+    5.press 5 to EXIT
+    """)
+
+    if user_input=="1":
+      self.create_pin()
+      self.menu()
+    elif user_input=="2":
+      self.update_pin()
+      self.menu()
+    elif user_input=="3":
+      self.check_balance()
+      self.menu()
+    elif user_input=="4":
+      self.withdraw()
+      self.menu()
+    else:
+      exit()
+  
+  def create_pin(self):
+    a=input("create your new pin")
+    b=input("confirm your new pin")
+    if a==b:
+      self.pin=b
+
+  def update_pin(self):
+    old_pin=input("enter your pin")
+    if old_pin==self.pin:
+      self.pin=input("Enter your new pin")
+    else:
+      print("onge password worng thavarr...")
+
+  def check_balance(self):
+    pin=input("enter your pin")
+
+    if pin==self.pin:
+      print(self.balance)
+    else:
+      print("onge password worng thavarr.., try again..")
+  
+  def withdraw(self):
+    pin=input("enter your pin")
+
+    if pin==self.pin:
+      money=int(input("Enter the amount : "))
+      if money<= self.balance:
+        print("Collect your money :",money)
+        self.balance-=money
+      else:
+        print("Eyyyy, muttaal..! , enna panreyyy, enter valid amount of money")
+    else:
+      print("Unge password thavaruu.., try again..")
+s=Atm()
+s.menu()
